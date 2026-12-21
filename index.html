@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-text-size="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d1b" />
+    <title>The Aurora Protocol: nine questions, one house</title>
+    <meta
+      name="description"
+      content="The Aurora Protocol: a novel and manual in nine movements, a companion workbook, and a playable 3 a.m. drill about keeping powerful AI systems answerable."
+    />
+    <script>
+      // Apply saved reading preferences before first paint to avoid a flash.
+      try {
+        var p = JSON.parse(localStorage.getItem('aurora:prefs') || '{}')
+        var d = document.documentElement
+        if (p.textSize) d.dataset.textSize = p.textSize
+        if (p.contrast) d.dataset.contrast = p.contrast
+        var t = p.theme || 'system'
+        if (t === 'system') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        d.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

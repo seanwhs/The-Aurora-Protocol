@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant high-contrast (&:where([data-contrast="high"], [data-contrast="high"] *));
+
+/* ───────── Design tokens ─────────
+   Ink navy for text, a cool paper background, and a traffic-light trio
+   (stop / pause / go) that carries the central rule: Don't give. Don't click. Verify. */
+:root {
+  --radius: 0.875rem;
+
+  /* "Dawn": the light reading theme */
+  --background: #f5f7fb;
+  --foreground: #0f1a30;
+  --card: #ffffff;
+  --card-foreground: #0f1a30;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a30;
+  --primary: #14213d;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e9f4;
+  --secondary-foreground: #0f1a30;
+  --muted: #e9edf6;
+  --muted-foreground: #46526b;
+  --accent: #dbe3f3;
+  --accent-foreground: #0f1a30;
+  --destructive: #b42318;
+  --border: #b9c3d8;
+  --input: #6f7f9e;
+  --ring: #2b5fd0;
+  --link: #1c4fb0;
+
+  --stop: #b42318;
+  --stop-soft: #fde9e7;
+  --pause: #f5b82e;
+  --pause-soft: #fff3d1;
+  --go: #0f7a55;
+  --go-soft: #dff4ea;
+  --aurora-1: #12a37f;
+  --aurora-2: #6d4fd3;
+  --violet-soft: #ece8fb;
+  --teal-soft: #dff3f2;
+}
+
+/* "Night": the dark theme, for 3 a.m. */
+[data-theme="dark"] {
+  --background: #080d1b;
+  --foreground: #e7ecf8;
+  --card: #0f1730;
+  --card-foreground: #e7ecf8;
+  --popover: #0f1730;
+  --popover-foreground: #e7ecf8;
+  --primary: #7ef0d0;
+  --primary-foreground: #05231c;
+  --secondary: #18234a;
+  --secondary-foreground: #e7ecf8;
+  --muted: #141d3b;
+  --muted-foreground: #a8b4d0;
+  --accent: #1f2d5c;
+  --accent-foreground: #e7ecf8;
+  --destructive: #ff7a70;
+  --border: #2b3860;
+  --input: #5568a0;
+  --ring: #9db8ff;
+  --link: #93b8ff;
+
+  --stop: #ff7a70;
+  --stop-soft: #3a1a24;
+  --pause: #f5b82e;
+  --pause-soft: #3a3014;
+  --go: #5be0a5;
+  --go-soft: #123228;
+  --aurora-1: #2fe0b0;
+  --aurora-2: #8b7cf8;
+  --violet-soft: #231d4a;
+  --teal-soft: #11303a;
+}
+
+[data-contrast="high"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #f0f0f0;
+  --muted-foreground: #1a1a1a;
+  --accent: #e6e6e6;
+  --border: #000000;
+  --input: #000000;
+  --ring: #0033cc;
+  --link: #0033cc;
+  --stop: #9b1c12;
+  --go: #0b5d38;
+}
+[data-theme="dark"][data-contrast="high"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #101010;
+  --muted-foreground: #f0f0f0;
+  --accent: #1c1c1c;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ffe14d;
+  --link: #9dc1ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-stop: var(--stop);
+  --color-stop-soft: var(--stop-soft);
+  --color-pause: var(--pause);
+  --color-pause-soft: var(--pause-soft);
+  --color-go: var(--go);
+  --color-go-soft: var(--go-soft);
+  --color-aurora-1: var(--aurora-1);
+  --color-aurora-2: var(--aurora-2);
+  --color-violet-soft: var(--violet-soft);
+  --color-teal-soft: var(--teal-soft);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 18px;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-text-size="large"] { font-size: 21px; }
+  html[data-text-size="xlarge"] { font-size: 25px; }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [data-contrast="high"] :focus-visible { outline-width: 4px; }
+
+  a { text-underline-offset: 0.2em; }
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+[data-contrast="high"] .border { border-width: 2px; }
+
+/* ───────── Reader (converted books, stories and documents) ───────── */
+.reader {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 40rem;
+  overflow-wrap: break-word;
+}
+.reader > * + * { margin-top: 1.1em; }
+.reader h2 {
+  font-size: 1.65rem; line-height: 1.25; font-weight: 700;
+  margin-top: 2.4em; padding-top: 0.2em;
+}
+.reader h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 700; margin-top: 1.9em; }
+.reader h2 strong, .reader h3 strong { font-weight: inherit; }
+.reader p strong { font-weight: 700; }
+.reader a { color: var(--link); text-decoration: underline; }
+.reader ul, .reader ol { padding-left: 1.4em; }
+.reader ul { list-style: disc; }
+.reader ol { list-style: decimal; }
+.reader li { margin-top: 0.45em; padding-left: 0.2em; }
+.reader li::marker { color: var(--muted-foreground); }
+.reader hr { border: 0; border-top: 2px solid var(--border); margin: 2.4em 0; }
+.reader blockquote {
+  border-left: 5px solid var(--pause);
+  padding: 0.2em 0 0.2em 1.1em; font-style: italic;
+}
+.reader img {
+  display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); margin-inline: auto;
+}
+.reader p:has(> img:only-child) { margin-top: 1.6em; margin-bottom: 1.6em; }
+
+.reader .table-scroll {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card); max-width: 100%;
+}
+.reader table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.5; min-width: 30rem; }
+.reader th, .reader td { padding: 0.7em 0.9em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.reader th { background: var(--muted); font-weight: 700; }
+.reader tr:last-child td { border-bottom: 0; }
+.reader td p + p { margin-top: 0.5em; }
+
+/* Callout boxes. Each kind has a colour *and* a visible label, so colour is never the only cue. */
+.reader .callout {
+  font-family: var(--font-sans); font-size: 1rem; line-height: 1.6;
+  border: 1px solid var(--border); border-left-width: 8px; border-radius: var(--radius-lg);
+  padding: 1em 1.2em; background: var(--card);
+}
+.reader .callout > * + * { margin-top: 0.6em; }
+.reader .callout-label { font-weight: 800; font-size: 0.9rem; letter-spacing: 0.01em; }
+.reader .callout-notebook { border-left-color: var(--aurora-1); background: var(--teal-soft); }
+.reader .callout-key { border-left-color: var(--aurora-2); background: var(--violet-soft); }
+.reader .callout-try { border-left-color: var(--go); background: var(--go-soft); }
+.reader .callout-note { border-left-color: var(--pause); background: var(--pause-soft); }
+.reader .callout-warning { border-left-color: var(--stop); background: var(--stop-soft); }
+.reader .callout-plain { background: var(--muted); }
+[data-contrast="high"] .reader .callout { background: var(--card); border-color: var(--border); }
+
+/* Code listings from the book */
+.reader pre.code {
+  font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; max-width: 100%;
+  overflow-x: auto; white-space: pre; tab-size: 4;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1em 1.1em;
+}
+.reader pre.code code { font-family: inherit; }
+.reader .debrief table { min-width: 0; }
+.reader .debrief td:first-child { width: 5.5rem; font-weight: 800; background: var(--muted); letter-spacing: 0.04em; }
+.reader .table-scroll { background: var(--card); }
+
+/* Aurora backdrop used on the home hero */
+.aurora-bg {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(120% 90% at 20% 0%, color-mix(in oklab, var(--aurora-2) 38%, transparent), transparent 60%),
+              radial-gradient(90% 80% at 90% 10%, color-mix(in oklab, var(--aurora-1) 34%, transparent), transparent 60%);
+}
+.aurora-bg::before {
+  content: ""; position: absolute; inset: -20% -10% auto -10%; height: 90%; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 200deg at 50% 100%, transparent 0 20%, color-mix(in oklab, var(--aurora-1) 40%, transparent) 30%, transparent 42%, color-mix(in oklab, var(--aurora-2) 40%, transparent) 55%, transparent 70%);
+  filter: blur(40px); opacity: 0.7; animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift { from { transform: translateX(-4%) skewX(-3deg); } to { transform: translateX(4%) skewX(3deg); } }
+.text-aurora { background: linear-gradient(90deg, var(--aurora-1), var(--aurora-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-contrast="high"] .text-aurora { background: none; color: var(--foreground); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .reader { max-width: none; font-size: 12pt; }
+}

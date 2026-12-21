@@ -1,0 +1,10 @@
+node_modules
+dist
+.tmp-*
+*.local
+.DS_Store
+
+# Generated from /content on every build — never commit these
+public/media
+src/generated
+*.tsbuildinfo
